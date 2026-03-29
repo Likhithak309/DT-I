@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Start Test - {{ topic }}</title>
+    <style>
+        body {
+            background: #e0f7fa;
+            /* same as login/register */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        .test-card {
+            background-color: #fff;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .test-card h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .test-card p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        .start-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            background-color: #a8e6cf;
+            /* pistachio green */
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .start-btn:hover {
+            background-color: #81d4a3;
+            /* darker green on hover */
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="test-card">
+        <h1>Quiz: {{ topic }}</h1>
+        <p>Total Questions: {{ total_questions }}</p>
+        <a href="{{ url_for('test', dept=dept, topic=topic.replace(' ', '_')) }}" class="start-btn">Start Test</a>
+    </div>
+
+</body>
+
+</html>

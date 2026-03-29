@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ dept }} Topics</title>
+    <style>
+        body {
+            background: #e0f7fa;
+            /* same as login/register */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            /* wrap to next row */
+            justify-content: center;
+            gap: 20px;
+            /* space between cards */
+        }
+        
+        .card {
+            background-color: azure;
+            /* white card */
+            width: 220px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.3s;
+            cursor: pointer;
+            color: #333;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 10px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .topic-name {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .difficulty {
+            font-size: 14px;
+            color: #555;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background-color: #e0e0e0;
+            /* light grey badge */
+        }
+        
+        .back-btn {
+            display: block;
+            width: 140px;
+            margin: 30px auto 0 auto;
+            text-align: center;
+            padding: 10px;
+            background-color: #f44336;
+            /* red back button */
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .back-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>{{ dept }} Topics</h1>
+
+    <div class="cards-container">
+        {% for topic in topics %}
+        <a href="{{ url_for('learn', dept=dept, topic=topic.topic.replace(' ', '_')) }}" class="card">
+            <div class="topic-name">{{ topic.topic }}</div>
+            <div class="difficulty">{{ topic.level }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Back to Dashboard</a>
+
+</body>
+
+</html>

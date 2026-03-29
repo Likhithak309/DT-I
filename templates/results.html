@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results & Feedback</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e0f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        .score {
+            font-size: 24px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .feedback {
+            margin-top: 40px;
+            text-align: left;
+        }
+        
+        .feedback p {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        /* Star Rating */
+        
+        .stars input {
+            display: none;
+        }
+        
+        .stars label {
+            font-size: 30px;
+            color: #ccc;
+            cursor: pointer;
+        }
+        
+        .stars input:checked~label,
+        .stars label:hover,
+        .stars label:hover~label {
+            color: #FFD700;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: vertical;
+        }
+        
+        .btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Quiz Results</h1>
+        <div class="score">
+            You scored {{ score }} / {{ total }}
+        </div>
+        <p>Time taken: {{ time_taken }} seconds</p>
+
+        <div class="feedback">
+            <form action="{{ url_for('submit_feedback') }}" method="POST">
+                <p>Rate your experience:</p>
+                <div class="stars">
+                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">&#9733;</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">&#9733;</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">&#9733;</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">&#9733;</label>
+                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">&#9733;</label>
+                </div>
+
+                <p>Write your feedback (optional):</p>
+                <textarea name="comment" rows="4" placeholder="Type your feedback here..."></textarea>
+
+                <input type="hidden" name="topic" value="{{ topic }}">
+                <br><br>
+                <button type="submit" class="btn">Submit Feedback & Go to Dashboard</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

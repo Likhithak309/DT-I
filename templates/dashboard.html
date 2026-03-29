@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        /* Body matches login/register background */
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #e0f7fa;
+            /* very light pastel sky blue */
+        }
+        /* Container for welcome message and buttons */
+        
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        .departments {
+            display: flex;
+            flex-direction: column;
+            /* vertical */
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .departments a button {
+            width: 200px;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #333;
+            background-color: cornflowerblue;
+            /* dark text for readability */
+            transition: background-color 0.3s, color 0.3s;
+        }
+        /* Light green buttons for departments */
+        
+        .departments a button:hover {
+            filter: brightness(0.9);
+        }
+        /* Active (clicked) effect */
+        
+        .departments a button:active {
+            filter: brightness(0.7);
+            /* darker when clicked */
+        }
+        
+        .logout {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .logout a button {
+            width: 120px;
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #f44336;
+            /* red logout */
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .logout a button:hover {
+            background-color: #d32f2f;
+        }
+        /* Active (clicked) effect for logout */
+        
+        .logout a button:active {
+            filter: brightness(0.8);
+            /* darker red on click */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Welcome, {{ user }}!</h1>
+
+        <div class="departments">
+            {% for dept in departments %}
+            <a href="{{ url_for('topics', dept=dept) }}">
+                <button>{{ dept }}</button>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="logout">
+        <a href="{{ url_for('logout') }}">
+            <button>Logout</button>
+        </a>
+    </div>
+
+</body>
+
+</html>

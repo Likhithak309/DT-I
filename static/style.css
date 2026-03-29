@@ -1,0 +1,373 @@
+/* ================= GLOBAL RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* ================= BODY ================= */
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+    color: #333;
+}
+
+
+/* ================= CONTAINERS ================= */
+
+.container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #ffffffcc;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.8s ease-in-out;
+    text-align: center;
+}
+
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ================= BUTTONS ================= */
+
+button,
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+button.login-btn {
+    background: #4fc3f7;
+    color: #fff;
+    width: 100%;
+    font-weight: bold;
+}
+
+button.login-btn:hover {
+    background: #0288d1;
+}
+
+.btn {
+    background: #aed581;
+    color: #333;
+    margin: 10px 5px;
+}
+
+.btn:hover {
+    background: #9ccc65;
+}
+
+
+/* ================= INPUTS ================= */
+
+input[type=text],
+input[type=password],
+input[type=email] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+input:focus {
+    outline: none;
+    border: 1px solid #4dd0e1;
+    box-shadow: 0 0 5px #b2ebf2;
+}
+
+
+/* ================= HEADERS ================= */
+
+.header {
+    margin-bottom: 20px;
+}
+
+.header h1,
+.header h2 {
+    color: #333;
+}
+
+
+/* ================= DEPARTMENT GRID (Vertical) ================= */
+
+.dept-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+
+/* ================= TOPIC CARDS HORIZONTAL ================= */
+
+.topic-horizontal {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 10px;
+}
+
+.topic-horizontal .topic-card {
+    flex: 1 1 180px;
+    /* smaller width to avoid clutter */
+    font-size: 14px;
+    padding: 15px;
+}
+
+
+/* ================= CARDS ================= */
+
+.card,
+.notes {
+    background: #ffffffcc;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    text-align: left;
+}
+
+.card:hover,
+.notes:hover {
+    transform: scale(1.03);
+}
+
+
+/* ================= LEVEL TAGS ================= */
+
+.level {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+}
+
+.level.Easy {
+    background: #81c784;
+}
+
+.level.Medium {
+    background: #ffb74d;
+}
+
+.level.Hard {
+    background: #e57373;
+}
+
+.level.Advanced {
+    background: #ba68c8;
+}
+
+
+/* ================= QUIZ ================= */
+
+.option-item {
+    display: block;
+    margin: 8px 0;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.option-item:hover {
+    background: #e0f2f1;
+}
+
+.option-item input {
+    margin-right: 10px;
+    transform: scale(1.2);
+    accent-color: #4fc3f7;
+}
+
+.option-item input:checked+span {
+    font-weight: bold;
+    color: #0288d1;
+}
+
+
+/* ================= RESULTS ================= */
+
+.score-text {
+    font-size: 18px;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.good {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.average {
+    background: #fff9c4;
+    color: #f57f17;
+}
+
+.poor {
+    background: #ffcdd2;
+    color: #c62828;
+}
+
+
+/* ================= TOPICS GRID ================= */
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* exactly 4 cards per row */
+    gap: 30px;
+    /* more space between cards */
+    padding: 40px 20px;
+    justify-content: center;
+}
+
+.topic-card {
+    background: #ffffff;
+    padding: 30px;
+    /* bigger padding for a spacious look */
+    border-radius: 15px;
+    /* smoother corners */
+    text-align: center;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+    /* stronger shadow for depth */
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+}
+
+.topic-card:hover {
+    transform: scale(1.08);
+    /* slightly larger on hover */
+    box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.topic-card h3 {
+    font-size: 22px;
+    /* bigger title */
+    margin-bottom: 12px;
+    color: #37474f;
+    /* soft dark text */
+}
+
+.topic-card .desc {
+    font-size: 16px;
+    /* readable description */
+    margin-bottom: 15px;
+    color: #607d8b;
+}
+
+.level {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+    .topics-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ================= HORIZONTAL TOPIC CARDS ================= */
+
+.topic-horizontal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* strictly 4 cards per row */
+    gap: 20px;
+    /* space between cards */
+    margin: 20px 10px;
+    justify-items: center;
+    /* center each card in its column */
+}
+
+.topic-horizontal .topic-card {
+    background: #ffffff;
+    padding: 25px;
+    /* bigger padding for clarity */
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+    width: 100%;
+    max-width: 250px;
+    /* control max width */
+    font-size: 14px;
+}
+
+.topic-horizontal .topic-card:hover {
+    transform: scale(1.07);
+}
+
+.topic-horizontal .topic-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.topic-horizontal .topic-card .desc {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 1200px) {
+    .topic-horizontal {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .topic-horizontal {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .topic-horizontal {
+        grid-template-columns: 1fr;
+    }
+}
